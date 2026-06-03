@@ -1,0 +1,121 @@
+ <div class="card">
+    <h2>🧠 Score global</h2>
+    <h3>{{ global_score }}%</h3>
+    <p>{{ global_state }}</p>
+
+    <div class="bar">
+        <div class="fill" style="width:{{ global_score }}%"></div>
+    </div>
+</div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Résultats MentalityState</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #EAF4FF;
+    text-align: center;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.bar {
+    height: 15px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #4a90e2;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Tes résultats MentalityState</h1>
+
+<div class="card">
+Stress : {{ result.stress }}%
+<div class="bar"><div class="fill" style="width:{{ result.stress }}%"></div></div>
+</div>
+
+<div class="card">
+Anxiété : {{ result.anxiety }}%
+<div class="bar"><div class="fill" style="width:{{ result.anxiety }}%"></div></div>
+</div>
+
+<div class="card">
+Humeur : {{ result.mood }}%
+<div class="bar"><div class="fill" style="width:{{ result.mood }}%"></div></div>
+</div>
+
+<div class="card">
+Sommeil : {{ result.sleep }}%
+<div class="bar"><div class="fill" style="width:{{ result.sleep }}%"></div></div>
+</div>
+
+<div class="card">
+Motivation : {{ result.motivation }}%
+<div class="bar"><div class="fill" style="width:{{ result.motivation }}%"></div></div>
+</div>
+
+<div class="card">
+Social : {{ result.social }}%
+<div class="bar"><div class="fill" style="width:{{ result.social }}%"></div></div>
+</div>
+
+</div>
+
+</body>
+</html>
+<div style="margin-top:30px; padding:20px; background:white; border-radius:12px;">
+
+    <h2>🧠 Analyse IA MentalityState</h2>
+
+    <p><b>Profil :</b> {{ analysis.profile }}</p>
+
+    <p><b>Résumé :</b></p>
+    <p>{{ analysis.summary }}</p>
+
+    {% if analysis.insights %}
+        <h3>🔎 Analyse détaillée</h3>
+        <ul>
+        {% for item in analysis.insights %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h3>💡 Conseils</h3>
+    <ul>
+    {% for tip in analysis.tips %}
+        <li>{{ tip }}</li>
+    {% endfor %}
+    </ul>
+
+    {% if analysis.warning %}
+        <p style="color:red;"><b>{{ analysis.warning }}</b></p>
+    {% endif %}
+
+</div>

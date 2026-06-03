@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MentalityState - Questionnaire</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #EAF4FF;
+    margin: 0;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.progress {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.question {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.option {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.option input {
+    display: none;
+}
+
+.option span {
+    display: block;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    transition: 0.2s;
+}
+
+/* 🔵 BLEU quand sélectionné */
+.option input:checked + span {
+    background: #4a90e2;
+    color: white;
+    border-color: #4a90e2;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #357bd8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🧠 MentalityState</h2>
+
+<div class="progress">
+Question <span id="step">1</span> / {{ questions|length }}
+</div>
+
+<form method="POST" action="/resultats">
+
+<div id="quiz">
+
+{% for q in questions %}
+
+<div class="card question-block" data-index="{{ loop.index0 }}" style="display:none;">
+
+    <div class="question">
+        {{ q.question }}
+    </div>
+
+    <label class="option">
+        <input type="radio" name="q{{ q.id }}" value="0">
+        <span>😟 Pas vraiment</span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="q{{ q.id }}" value="1">
+        <span>🙂 Rarement</span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="q{{ q.id }}" value="2">
+        <span>😄 Souvent</span>
+    </label>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<button type="button" onclick="nextQuestion()">Suivant</button>
+
+</form>
+
+</div>
+
+<script>
+let current = 0;
+let blocks = document.querySelectorAll(".question-block");
+
+function showQuestion(index) {
+    blocks.forEach(b => b.style.display = "none");
+    blocks[index].style.display = "block";
+    document.getElementById("step").innerText = index + 1;
+}
+
+function nextQuestion() {
+    let currentBlock = blocks[current];
+    let inputs = currentBlock.querySelectorAll("input");
+
+    let checked = false;
+    inputs.forEach(i => {
+        if (i.checked) checked = true;
+    });
+
+    if (!checked) {
+        alert("Choisis une réponse !");
+        return;
+    }
+
+    current++;
+
+    if (current < blocks.length) {
+        showQuestion(current);
+    } else {
+        document.querySelector("form").submit();
+    }
+}
+
+showQuestion(0);
+</script>
+
+</body>
+</html>
